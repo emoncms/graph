@@ -10,17 +10,6 @@ Part of the OpenEnergyMonitor project:
 http://openenergymonitor.org
 */
 
-global $path, $session, $settings;
-
-$apikey     = $_GET['apikey']    ?? '';
-$feedidsLH  = $_GET['feedidsLH'] ?? '';
-$feedidsRH  = $_GET['feedidsRH'] ?? '';
-$load_saved = $_GET['load']      ?? '';
-
-$min_feed_interval = 10;
-if (isset($settings['feed']['min_feed_interval'])) {
-	$min_feed_interval = (int) $settings['feed']['min_feed_interval'];
-}
 load_js("Lib/js/vue.global.prod-3.5.22.min.js");
 load_js("Lib/js/flot-5.1.0.mod.min.js");
 load_js("Lib/js/clipboard.js");
@@ -503,7 +492,7 @@ const apikeystr = apikey !== '' ? '&apikey=' + apikey : '';
 const feedidsLH = <?php echo json_encode($feedidsLH); ?>;
 const feedidsRH = <?php echo json_encode($feedidsRH); ?>;
 const load_savegraphs = <?php echo json_encode($load_saved); ?>;
-var session_write = <?php echo isset($session['write']) ? (int) $session['write'] : 0; ?>;
+var session_write = <?php echo $session_write; ?>;
 var graphTranslations = {
 	'Copied': "<?php echo tr('Copied'); ?>",
 	'Copy not supported': "<?php echo tr('Copy not supported'); ?>",

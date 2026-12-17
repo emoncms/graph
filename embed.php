@@ -10,19 +10,6 @@ Part of the OpenEnergyMonitor project:
 http://openenergymonitor.org
 */
 
-global $path, $session, $settings;
-
-$apikey      = $_GET['apikey'] ?? '';
-$feedidsLH   = $_GET['feedidsLH'] ?? '';
-$feedidsRH   = $_GET['feedidsRH'] ?? '';
-$graphid     = $_GET['graphid'] ?? '';
-$load_saved  = $_GET['load'] ?? '';
-$load_saved  = $graphid !== '' ? $graphid : $load_saved;
-
-$min_feed_interval = 10;
-if (isset($settings['feed']['min_feed_interval'])) {
-	$min_feed_interval = (int) $settings['feed']['min_feed_interval'];
-}
 load_js("Lib/js/vue.global.prod-3.5.22.min.js");
 load_js("Lib/js/flot-5.1.0.mod.min.js");
 load_js("Lib/js/clipboard.js");
@@ -100,14 +87,14 @@ body {
 </div>
 
 <script>
-var path = "<?php echo $path; ?>";
+var path = <?php echo json_encode($path, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_QUOT); ?>;
 const graph_embed = true;
 const min_feed_interval = <?php echo $min_feed_interval; ?>;
-const apikey = "<?php echo $apikey; ?>";
+const apikey = <?php echo json_encode($apikey, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_QUOT); ?>;
 const apikeystr = apikey !== '' ? '&apikey=' + apikey : '';
-const feedidsLH = "<?php echo $feedidsLH; ?>";
-const feedidsRH = "<?php echo $feedidsRH; ?>";
-const load_savegraphs = "<?php echo $load_saved; ?>";
+const feedidsLH = <?php echo json_encode($feedidsLH, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_QUOT); ?>;
+const feedidsRH = <?php echo json_encode($feedidsRH, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_QUOT); ?>;
+const load_savegraphs = <?php echo json_encode($load_saved, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_QUOT); ?>;
 var session_write = 0;
 var graphTranslations = {
 	'Hide CSV Output': "<?php echo tr('Hide CSV Output'); ?>",
